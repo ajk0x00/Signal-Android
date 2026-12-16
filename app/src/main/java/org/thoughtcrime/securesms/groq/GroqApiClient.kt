@@ -113,8 +113,8 @@ object GroqApiClient {
       val responseBodyString = response.body?.string() ?: ""
 
       if (!response.isSuccessful) {
-        Log.w(TAG, "Groq API failed with HTTP ${response.code}: $responseBodyString")
-        throw IOException("Groq API returned HTTP ${response.code}: $responseBodyString")
+        Log.w(TAG, "Groq API failed with HTTP ${response.code}")
+        throw IOException("Groq API returned HTTP ${response.code}: ${responseBodyString.take(200)}")
       }
 
       return parseResponseBodyJson(responseBodyString)

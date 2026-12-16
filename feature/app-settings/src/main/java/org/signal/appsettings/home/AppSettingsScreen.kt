@@ -281,7 +281,7 @@ fun AppSettingsScreen(
             text = stringResource(R.string.AppSettingsScreen__backups),
             onClick = { onEvent(AppSettingsEvent.BackupsClicked) },
             onLongClick = { onEvent(AppSettingsEvent.BackupsLongClicked) },
-            enabled = state.isRegisteredAndUpToDate,
+            enabled = state.isBackupsRowEnabled,
             modifier = Modifier
               .selectionHighlight(selectedRoute is AppSettingsRoute.BackupsRoute)
               .testTag(AppSettingsTestTags.ROW_BACKUPS)
@@ -352,30 +352,22 @@ fun AppSettingsScreen(
           )
         }
 
-        if (state.showLabsPreferences) {
-          item {
-            Dividers.Default()
-          }
+        item {
+          Dividers.Default()
+        }
 
-          item {
-            Rows.TextRow(
-              text = "Labs",
-              icon = SignalIcons.FlashOn.painter,
-              onClick = { onEvent(AppSettingsEvent.LabsClicked) },
-              modifier = Modifier
-                .selectionHighlight(selectedRoute is AppSettingsRoute.LabsRoute)
-                .testTag(AppSettingsTestTags.ROW_LABS)
-            )
-          }
+        item {
+          Rows.TextRow(
+            text = "Labs",
+            icon = SignalIcons.FlashOn.painter,
+            onClick = { onEvent(AppSettingsEvent.LabsClicked) },
+            modifier = Modifier
+              .selectionHighlight(selectedRoute is AppSettingsRoute.LabsRoute)
+              .testTag(AppSettingsTestTags.ROW_LABS)
+          )
         }
 
         if (state.showInternalPreferences) {
-          if (!state.showLabsPreferences) {
-            item {
-              Dividers.Default()
-            }
-          }
-
           item {
             Rows.TextRow(
               text = stringResource(R.string.AppSettingsScreen__internal_preferences),

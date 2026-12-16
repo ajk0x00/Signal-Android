@@ -3,6 +3,9 @@ package org.thoughtcrime.securesms.stories.cloudstorage
 import android.annotation.SuppressLint
 import android.net.Uri
 import com.bumptech.glide.load.Options
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import org.signal.core.util.bitmaps.BitmapUtil
 import org.signal.core.util.logging.Log
 import org.thoughtcrime.securesms.cloudstorage.CloudStorageCredentialsProvider
@@ -70,10 +73,12 @@ class SaveStoryToCloudJob private constructor(
 
   override suspend fun doRun(): Result {
     return try {
-      runUpload()
+      withContext(Dispatchers.IO) { runUpload() }
+    } catch (e: CancellationException) {
+      throw e
     } catch (e: Exception) {
-      Log.w(TAG, "Upload failed with exception", e)
-      Result.failure()
+      Log.w(TAG, "Upload failed; retrying", e)
+      Result.retry(defaultBackoff())
     }
   }
 

@@ -60,11 +60,6 @@ class SavedStoryDatabase(private val context: Context) {
     writeModel(model.copy(savedStories = model.savedStories.filter { it.objectName != objectName }))
   }
 
-  fun replaceAll(stories: List<SavedStoryRecord>) {
-    val model = readModel()
-    writeModel(model.copy(savedStories = stories))
-  }
-
   fun update(objectName: String, transform: (SavedStoryRecord) -> SavedStoryRecord) {
     val model = readModel()
     writeModel(model.copy(savedStories = model.savedStories.map { if (it.objectName == objectName) transform(it) else it }))
@@ -72,15 +67,6 @@ class SavedStoryDatabase(private val context: Context) {
 
   fun getCount(): Int {
     return readModel().savedStories.size
-  }
-
-  fun getLastSyncTimestamp(): Long {
-    return readModel().lastSyncTimestamp
-  }
-
-  fun setLastSyncTimestamp(timestamp: Long) {
-    val model = readModel()
-    writeModel(model.copy(lastSyncTimestamp = timestamp))
   }
 
   fun exists(): Boolean {
