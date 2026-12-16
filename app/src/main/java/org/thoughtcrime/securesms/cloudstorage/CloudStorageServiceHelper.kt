@@ -2,7 +2,6 @@ package org.thoughtcrime.securesms.cloudstorage
 
 import com.google.cloud.storage.BlobInfo
 import com.google.cloud.storage.Storage
-import com.google.cloud.storage.Storage.BlobListOption
 import org.signal.core.util.logging.Log
 import java.io.InputStream
 import java.io.OutputStream
@@ -40,21 +39,6 @@ class CloudStorageServiceHelper(
     val blob = storage.get(bucketName, objectName)
       ?: throw IllegalStateException("Object not found: $objectName")
     blob.downloadTo(outputStream)
-  }
-
-  fun listObjects(prefix: String): List<CloudStorageObjectInfo> {
-    val blobs = storage.list(bucketName, BlobListOption.prefix(prefix)).iterateAll()
-    return blobs
-      .filter { !it.name.endsWith(DB_OBJECT_NAME) }
-      .map { blob ->
-        CloudStorageObjectInfo(
-          objectName = blob.name,
-          name = blob.name.removePrefix(prefix),
-          contentType = blob.contentType ?: "application/octet-stream",
-          size = blob.size,
-          updatedTime = blob.updateTime ?: blob.createTime
-        )
-      }
   }
 
   fun downloadJsonDb(prefix: String): String? {

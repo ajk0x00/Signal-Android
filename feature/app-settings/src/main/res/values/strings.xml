@@ -360,6 +360,14 @@
     <string name="ChatsSettingsFragment__autoplay_stickers_and_gifs">Autoplay stickers and GIFs</string>
     <!-- Description beneath the autoplay stickers and GIFs toggle row in chat settings -->
     <string name="ChatsSettingsFragment__when_turned_on_stickers_and_gifs_will_play_automatically">When turned on, stickers and GIFs will play automatically</string>
+    <!-- Heading for AI-related chat settings -->
+    <string name="ChatsSettingsFragment__ai_features">AI Features</string>
+    <!-- Label for the row that selects which AI model is used -->
+    <string name="ChatsSettingsFragment__ai_model">AI Model</string>
+    <!-- Title of the dialog for picking an AI model -->
+    <string name="ChatsSettingsFragment__select_ai_model">Select AI Model</string>
+    <!-- Button dismissing the AI model dialog -->
+    <string name="ChatsSettingsFragment__cancel">Cancel</string>
     <!-- Biometrics prompt title shown before allowing the user to export chat history -->
     <string name="ChatsSettingsFragment__unlock_to_export_chat_history">Unlock to export chat history</string>
     <string name="preferences__display_contact_photos_from_your_address_book_if_available">Prefer contact photos from your address book if available</string>

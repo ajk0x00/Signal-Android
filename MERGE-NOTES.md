@@ -35,3 +35,19 @@ Removed as dead after the port: `stories/saved/SavedStoriesItem.kt`, `res/layout
 
 - **Not compiled.** This host has no Android SDK. Verification is CI: `verify-compile.yml` and `build-debug-apk.yml` run on the PR.
 - `gradle/verification-metadata.xml` is a union, not regenerated: it may contain stale entries (older versions of artifacts upstream bumped). Run `./gradlew updateVerificationMetadata` after the first successful build to prune it.
+
+## Fork cleanups applied after the debloat audit of fork-only code (`aa38b25d..origin/main`)
+
+- `SaveStoryToCloudJob`: exceptions now return `Result.retry(defaultBackoff())` instead of `Result.failure()` (the job had `setMaxAttempts(3)` but could never retry); blocking upload runs on `Dispatchers.IO`.
+- `ConversationRepository`: slash commands (`/ask`, `/topic`, `/judge`, `/rapabout`) no longer fire for edited or scheduled messages.
+- Removed dead code and resources: `CloudStorageObjectInfo`, `CloudStorageServiceHelper.listObjects`, `SavedStoryDatabase.replaceAll` / `getLastSyncTimestamp` / `setLastSyncTimestamp`, `CloudStorageValues.lastSyncTimestamp`, unused strings (`MediaPreviewActivity__save_to_cloud`, `SaveStoryToCloudJob__error` / `__success`, `SavedStoryViewerActivity__loading` / `__playback_error`), unused layout `saved_story_viewer_activity.xml`, duplicate `preferences__mirror_front_camera_videos` in the app module.
+- `ChatsSettingsScreen`: hardcoded `"AI Features"`, `"AI Model"`, `"Select AI Model"`, `"Cancel"` moved to string resources.
+- `GroqApiClient`: error body is no longer logged in full; the thrown message is capped at 200 chars.
+- `upload_apk.py`: dropped the hardcoded `/home/deepunabhi/...` path; CI workflows lost the dead `GEMINI_API_KEY` env.
+
+Reported but deliberately not changed (product/security decisions):
+
+- `cloud_storage_config.json` (service-account key, `devstorage.read_write`) is packaged into APKs and injected by CI — anyone with an APK can read/write the whole bucket.
+- Saved stories are partitioned by `Recipient.self().profileName` — user-controlled, not unique; same-name users share a prefix.
+- `prompts.xml` contains personal details of named people, baked into every APK.
+- `GROQ_API_KEY` sits in `BuildConfig` (extractable); `google-cloud-storage` SDK is heavy for simple blob I/O; the saved-stories JSON store is plaintext and written non-atomically.

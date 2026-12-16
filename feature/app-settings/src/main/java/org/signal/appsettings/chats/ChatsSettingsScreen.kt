@@ -247,13 +247,13 @@ fun ChatsSettingsScreen(
       }
 
       item {
-        Texts.SectionHeader("AI Features")
+        Texts.SectionHeader(stringResource(R.string.ChatsSettingsFragment__ai_features))
       }
 
       item {
         Rows.TextRow(
           modifier = Modifier.testTag(ChatsSettingsTestTags.ROW_AI_MODEL),
-          text = "AI Model",
+          text = stringResource(R.string.ChatsSettingsFragment__ai_model),
           label = state.selectedAiModel,
           enabled = state.isRegisteredAndUpToDate(),
           onClick = { onEvent(ChatsSettingsEvents.SelectAiModelClicked) }
@@ -289,7 +289,7 @@ private fun AiModelSelectionDialog(
   AlertDialog(
     onDismissRequest = onDismiss,
     title = {
-      Text(text = "Select AI Model")
+      Text(text = stringResource(R.string.ChatsSettingsFragment__select_ai_model))
     },
     text = {
       LazyColumn {
@@ -316,7 +316,7 @@ private fun AiModelSelectionDialog(
     },
     confirmButton = {
       TextButton(onClick = onDismiss) {
-        Text("Cancel")
+        Text(stringResource(R.string.ChatsSettingsFragment__cancel))
       }
     }
   )

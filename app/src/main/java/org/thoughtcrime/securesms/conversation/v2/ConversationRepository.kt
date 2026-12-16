@@ -576,7 +576,7 @@ class ConversationRepository(
       }
 
       val trimmedBody = body.trim()
-      if (trimmedBody.startsWith("/")) {
+      if (trimmedBody.startsWith("/") && scheduledDate == -1L && messageToEdit == null) {
         org.thoughtcrime.securesms.slash.SlashCommandRegistry.process(
           threadId,
           body,

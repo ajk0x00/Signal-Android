@@ -10,7 +10,7 @@ from pathlib import Path
 from google.cloud import storage
 from google.oauth2 import service_account
 
-APK_ROOT = Path("/home/deepunabhi/Signal-Android/app/build/outputs/apk")
+APK_ROOT = Path(__file__).resolve().parent / "app" / "build" / "outputs" / "apk"
 DEFAULT_SA_JSON = os.path.expanduser("~/signal-extended.json")
 
 

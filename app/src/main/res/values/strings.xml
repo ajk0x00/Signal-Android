@@ -3727,10 +3727,6 @@
     <string name="preferences__muted_chats_that_are_archived_will_remain_archived">Muted chats that are archived will remain archived when a new message arrives.</string>
     <string name="preferences__generate_link_previews">Generate link previews</string>
     <string name="preferences__retrieve_link_previews_from_websites_for_messages">Retrieve link previews directly from websites for messages you send.</string>
-    <!-- Preference menu item title for a toggle switch for mirroring front camera video recordings. -->
-    <string name="preferences__mirror_front_camera_videos">Mirror front camera videos</string>
-    <!-- Preference menu item description for a toggle switch for mirroring front camera video recordings. -->
-    <string name="preferences__mirror_front_camera_videos_description">Save recorded videos with the front camera as seen in the viewfinder preview.</string>
     <string name="preferences__change_passphrase">Change passphrase</string>
     <string name="preferences__change_your_passphrase">Change your passphrase</string>
     <!-- Legacy preference menu item to enable a passphrase screen lock that is only available to those who have previously had a passphrase -->
@@ -8452,12 +8448,8 @@
         <item quantity="one">Saving %1$d story to cloud…</item>
         <item quantity="other">Saving %1$d stories to cloud…</item>
     </plurals>
-    <!-- Media preview overflow action that saves the current photo or video to the cloud -->
-    <string name="MediaPreviewActivity__save_to_cloud">Save to Cloud</string>
     <!-- Toast shown after tapping "Save to Cloud" in the media preview -->
     <string name="MediaPreviewActivity__saving_to_cloud">Saving to cloud…</string>
-    <string name="SaveStoryToCloudJob__error">Could not save story to cloud</string>
-    <string name="SaveStoryToCloudJob__success">Story saved to cloud</string>
     <string name="SavedStoriesItem__saved_stories">Saved stories</string>
     <plurals name="SavedStoriesItem__stories_saved">
       <item quantity="one">%d story saved</item>
@@ -8475,8 +8467,6 @@
       <item quantity="one">%d selected</item>
       <item quantity="other">%d selected</item>
     </plurals>
-    <string name="SavedStoryViewerActivity__loading">Loading…</string>
-    <string name="SavedStoryViewerActivity__playback_error">Unable to play this video</string>
 
     <!-- Title of a warning sheet shown when the user copies or pastes their recovery key, urging them not to share it -->
     <string name="RecoveryKeyWarningSheetContent__do_not_share_your_recovery_key">Do not share your recovery key</string>
