@@ -85,6 +85,7 @@ import org.thoughtcrime.securesms.jobs.BuildExpirationConfirmationJob;
 import org.thoughtcrime.securesms.jobs.CallingAssetsDownloadJob;
 import org.thoughtcrime.securesms.jobs.CheckKeyTransparencyJob;
 import org.thoughtcrime.securesms.jobs.CheckServiceReachabilityJob;
+import org.thoughtcrime.securesms.jobs.DeleteThreadMessagesJob;
 import org.thoughtcrime.securesms.jobs.DownloadLatestEmojiDataJob;
 import org.thoughtcrime.securesms.jobs.EmojiSearchIndexDownloadJob;
 import org.thoughtcrime.securesms.jobs.FontDownloaderJob;
@@ -155,6 +156,7 @@ import io.reactivex.rxjava3.exceptions.UndeliverableException;
 import io.reactivex.rxjava3.plugins.RxJavaPlugins;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 import kotlin.Unit;
+import okhttp3.OkHttp;
 import rxdogtag2.RxDogTag;
 
 /**
@@ -207,7 +209,11 @@ public class ApplicationContext extends Application implements AppForegroundObse
               .addBlocking("first-launch", this::initializeFirstEverAppLaunch)
               .addBlocking("app-migrations", this::initializeApplicationMigrations)
               .addBlocking("lifecycle-observer", () -> AppForegroundObserver.addListener(this))
-              .addBlocking("assistant-screen-security", () -> registerOnProvideAssistDataListener(new AssistantScreenSecurityObserver()))
+              .addBlocking("assistant-screen-security", () -> {
+                AssistantScreenSecurityObserver observer = new AssistantScreenSecurityObserver();
+                registerOnProvideAssistDataListener(observer);
+                registerActivityLifecycleCallbacks(observer);
+              })
               .addBlocking("message-retriever", this::initializeMessageRetrieval)
               .addBlocking("dynamic-theme", () -> DynamicTheme.setDefaultDayNightMode(this))
               .addBlocking("proxy-init", () -> {
@@ -221,6 +227,7 @@ public class ApplicationContext extends Application implements AppForegroundObse
               .addBlocking("ring-rtc", this::initializeRingRtc)
               .addBlocking("glide", () -> SignalGlideModule.setRegisterGlideComponents(new SignalGlideComponents()))
               .addBlocking("tracer", this::initializeTracer)
+              .addNonBlocking(() -> OkHttp.INSTANCE.initialize(this))
               .addNonBlocking(() -> RegistrationUtil.maybeMarkRegistrationComplete())
               .addNonBlocking(() -> Glide.get(this))
               .addNonBlocking(this::cleanAvatarStorage)
@@ -245,13 +252,14 @@ public class ApplicationContext extends Application implements AppForegroundObse
               .addNonBlocking(BackupRepository::maybeFixAnyDanglingUploadProgress)
               .addNonBlocking(InAppPaymentsRepository::recoverAbandonedPayments)
               .addPostRender(() -> AppDependencies.getDeletedCallEventManager().scheduleIfNecessary())
-              .addPostRender(() -> RateLimitUtil.retryAllRateLimitedMessages(this))
+              .addPostRender(() -> RateLimitUtil.retryAllRateLimitedMessages())
               .addPostRender(this::initializeExpiringMessageManager)
               .addPostRender(this::initializeTrimThreadsByDateManager)
               .addPostRender(RefreshSvrCredentialsJob::enqueueIfNecessary)
               .addPostRender(() -> DownloadLatestEmojiDataJob.scheduleIfNecessary(this))
               .addPostRender(EmojiSearchIndexDownloadJob::scheduleIfNecessary)
               .addPostRender(MessageSendLogCleanupJob::enqueue)
+              .addPostRender(DeleteThreadMessagesJob::enqueuePending)
               .addPostRender(() -> ContactIndexRepository.deleteAbandonedIndex(this))
               .addPostRender(() -> JumboEmoji.updateCurrentVersion(this))
               .addPostRender(RetrieveRemoteAnnouncementsJob::enqueue)
@@ -292,6 +300,8 @@ public class ApplicationContext extends Application implements AppForegroundObse
     InAppPaymentKeepAliveJob.enqueueAndTrackTimeIfNecessary();
     FcmFetchManager.onForeground(this);
     startAnrDetector();
+
+    SignalExecutors.BOUNDED.execute(AppDependencies::getSignalCallManager);
 
     SignalExecutors.BOUNDED.execute(() -> {
       SealedSenderConstraint.refreshAndRotateIfNeeded();
@@ -556,6 +566,10 @@ public class ApplicationContext extends Application implements AppForegroundObse
       if (RemoteConfig.callingFieldTrialAnyAddressPortsKillSwitch()) {
         fieldTrials.put("RingRTC-AnyAddressPortsKillSwitch", "Enabled");
       }
+      String smartFlushing = RemoteConfig.callingFieldTrialSmartFlushing();
+      if (!smartFlushing.isEmpty()) {
+        fieldTrials.put("WebRTC-Audio-NetEqSmartFlushing", smartFlushing);
+      }
       CallManager.initialize(this, new RingRtcLogger(), fieldTrials);
     } catch (UnsatisfiedLinkError e) {
       throw new AssertionError("Unable to load ringrtc library", e);
@@ -576,7 +590,7 @@ public class ApplicationContext extends Application implements AppForegroundObse
   private void ensureProfileUploaded() {
     if (SignalStore.account().isRegistered() && !SignalStore.registration().hasUploadedProfile() && !Recipient.self().getProfileName().isEmpty() && SignalStore.account().isPrimaryDevice()) {
       Log.w(TAG, "User has a profile, but has not uploaded one. Uploading now.");
-      AppDependencies.getJobManager().add(new ProfileUploadJob());
+      AppDependencies.getJobManager().add(ProfileUploadJob.create());
     }
   }
 

@@ -445,25 +445,25 @@
     <!-- Dialog message body explaining that we have to restart the app in order to apply the user\'s new language setting.  -->
     <string name="preferences_language_change_confirmation_message">புதிய மொழி அமைப்பைப் பயன்படுத்த, செயலி மறுதொடக்கம் செய்யப்படும்.</string>
     <!-- Dialog message body shown when selecting a language that hasn\'t been downloaded yet, notifying the user that a download will happen and then restart. -->
-    <string name="preferences_language_change_download_confirmation_message">Signal will download the language pack and then restart the app to apply the new language setting.</string>
+    <string name="preferences_language_change_download_confirmation_message">Signal மொழித் தொகுப்பைப் பதிவிறக்கிவிட்டு, புதிய மொழி அமைப்பைச் செயல்படுத்த செயலியை மறுதொடக்கம் செய்யும்.</string>
     <!-- Dialog message shown while a language pack is being downloaded after the user picks a language. -->
-    <string name="preferences_language_change_downloading_message">Downloading language pack…</string>
+    <string name="preferences_language_change_downloading_message">மொழித் தொகுப்பு பதிவிறக்கப்படுகிறது…</string>
     <!-- Dialog message shown when downloading a language pack fails for a reason that trying again may fix. %1$d is Google Play\'s numeric error code, for example -6, shown so the user can report it. -->
-    <string name="preferences_language_change_download_failed_message">Couldn\'t download language pack (error %1$d). Check your connection and try again.</string>
+    <string name="preferences_language_change_download_failed_message">மொழித் தொகுப்பைப் பதிவிறக்க முடியவில்லை (பிழை %1$d). உங்கள் இணைய இணைப்பைச் சரிபார்த்துவிட்டு, மீண்டும் முயலவும்.</string>
     <!-- Dialog message shown when downloading a language pack fails because the device is out of storage. -->
-    <string name="preferences_language_change_download_failed_storage_message">Couldn\'t download language pack. Free up space on your device and try again.</string>
+    <string name="preferences_language_change_download_failed_storage_message">மொழித் தொகுப்பைப் பதிவிறக்க முடியவில்லை. உங்கள் சாதனத்தில் சேமிப்பிடத்தைக் காலியாக்கிவிட்டு, மீண்டும் முயலவும்.</string>
     <!-- Dialog message shown when a language pack can\'t be downloaded because the Google Play Store or Google Play services app is missing, or Google Play didn\'t install this copy of Signal. Directs the user to download a universal build with full language support from signal.org. "Google Play" is a product name and "signal.org" is a web address; do not translate either. -->
-    <string name="preferences_language_change_download_failed_play_unavailable_message">Google Play can\'t download language packs for this copy of Signal. Download an APK from signal.org to use all supported languages.</string>
+    <string name="preferences_language_change_download_failed_play_unavailable_message">Signal-இன் இந்த நகலுக்கு Google Play-ஆல் மொழித் தொகுப்புகளைப் பதிவிறக்க முடியாது. ஆதரிக்கப்படும் அனைத்து மொழிகளையும் பயன்படுத்த, signal.org-இல் இருந்து APKஐப் பதிவிறக்குங்கள்.</string>
     <!-- Dialog message shown when a language pack can\'t be downloaded because the user turned off the Google Play Store app in system settings. "Google Play" is a product name; do not translate it. -->
-    <string name="preferences_language_change_download_failed_play_disabled_message">Language packs are downloaded through Google Play, which is turned off on this device. Enable it in settings to download this language.</string>
+    <string name="preferences_language_change_download_failed_play_disabled_message">மொழித் தொகுப்புகள் Google Play மூலம் பதிவிறக்கப்படுகின்றன, ஆனால் இந்தச் சாதனத்தில் அது முடக்கப்பட்டுள்ளது. இந்த மொழியைப் பதிவிறக்க, அமைப்புகளில் அதைச் செயல்படுத்தவும்.</string>
     <!-- Dialog message shown when a language pack can\'t be downloaded because the user turned off the Google Play services app in system settings. "Google Play" is a product name; do not translate it. -->
-    <string name="preferences_language_change_download_failed_play_services_disabled_message">Language packs are downloaded through Google Play services, which is turned off on this device. Enable it in settings to download this language.</string>
+    <string name="preferences_language_change_download_failed_play_services_disabled_message">மொழித் தொகுப்புகள் Google Play மூலம் பதிவிறக்கப்படுகின்றன, ஆனால் இந்தச் சாதனத்தில் அது முடக்கப்பட்டுள்ளது. இந்த மொழியைப் பதிவிறக்க, அமைப்புகளில் அதைச் செயல்படுத்தவும்.</string>
     <!-- Positive button label on the language pack download failure dialog when the Google Play Store or Google Play services app is turned off. Opens that app\'s page in system settings, where it can be turned on. -->
-    <string name="preferences_language_unavailable_open_settings">Open settings</string>
+    <string name="preferences_language_unavailable_open_settings">அமைப்புகளைத் திற</string>
     <!-- Positive button label on the language pack download failure dialog. Starts the download again. -->
-    <string name="preferences_language_change_download_retry">Try again</string>
+    <string name="preferences_language_change_download_retry">மீண்டும் முயற்சிக்கவும்</string>
     <!-- Positive button label on the language pack download failure dialog when Google Play cannot download the pack. Opens signal.org/android/apk in a browser. -->
-    <string name="preferences_language_unavailable_visit_website">Visit website</string>
+    <string name="preferences_language_unavailable_visit_website">இணையதளத்தைப் பார்வையிடு</string>
 
     <!-- Phone number heading displayed as a screen title -->
     <string name="preferences_app_protection__phone_number">தொலைபேசி எண்</string>
@@ -494,7 +494,7 @@
     <string name="arrays__images">புகைப்படங்கள்</string>
     <string name="arrays__audio">ஒலி</string>
     <string name="arrays__video">காணொளி</string>
-    <string name="arrays__documents">ஆவணங்கள்</string>
+    <string name="arrays__files">கோப்பு</string>
     <string name="preferences__data_and_storage">தரவு மற்றும் சேமிப்பு</string>
     <string name="preferences_chats__when_using_mobile_data">மொபைல் தரவைப் பயன்படுத்தும் போது</string>
     <string name="preferences_chats__when_using_wifi">வைஃபை பயன்படுத்தும் போது</string>
@@ -515,6 +515,10 @@
     <!-- Category title for the quality of the media to be sent -->
     <string name="DataAndStorageSettingsFragment__sent_media_quality">அனுப்பிய மீடியா தரம்</string>
     <string name="DataAndStorageSettingsFragment__sending_high_quality_media_will_use_more_data">உயர்தரத்தை அனுப்புகிறது ஊடகம் அதிக தரவைப் பயன்படுத்தும்.</string>
+    <!-- Title of a toggle to autodownload large files -->
+    <string name="DataAndStorageSettingsFragment__autodownload_large_files_title">பெரிய கோப்புகளைத் தானாகப் பதிவிறக்கு</string>
+    <!-- Body of a toggle to autodownload large files. Placeholder is the file size like "200 MB" -->
+    <string name="DataAndStorageSettingsFragment__autodownload_large_files_body">%1$s-க்கு மேற்பட்ட கோப்புகளைத் தானாகப் பதிவிறக்க அனுமதி</string>
     <!-- Disclaimer shown under the media auto-download settings. Placeholder is a formatted size like "100 KB". -->
     <string name="DataAndStorageSettingsFragment__voice_messages_and_stickers_under_size_are_always_auto_downloaded">வாய்ஸ் மெசேஜ்கள் மற்றும் ஸ்டிக்கர்கள் (%1$s அளவின் கீழ் உள்ளவை) எப்போதும் தானாகவே பதிவிறக்கப்படுகின்றன.</string>
     <string name="DataAndStorageSettingsFragment__calls">அழைப்புகள்</string>
@@ -525,9 +529,9 @@
     <!-- Button label that enables the "Stay connected in background" setting from a confirmation dialog -->
     <string name="DataAndStorageSettingsFragment__enable">செயல்படுத்து</string>
     <!-- Body of a confirmation dialog shown when a user without Google Play Services tries to disable the "Stay connected in background" setting -->
-    <string name="DataAndStorageSettingsFragment__play_services_are_not_available_on_this_device">Play Services are not available on this device. If this setting is disabled, you will no longer be able to receive messages while the app is in the background.</string>
+    <string name="DataAndStorageSettingsFragment__play_services_are_not_available_on_this_device">இந்தச் சாதனத்தில் Play சேவைகள் இல்லை. இந்த அமைப்பு முடக்கப்பட்டால், செயலி பின்னணியில் இருக்கும்போது உங்களால் இனி செய்திகளைப் பெற முடியாது.</string>
     <!-- Button label that disables the "Stay connected in background" setting from a confirmation dialog -->
-    <string name="DataAndStorageSettingsFragment__continue">Continue</string>
+    <string name="DataAndStorageSettingsFragment__continue">தொடர்க</string>
   <!-- Setting option that can be selected to default media to be sent as high quality by default -->
   <string name="SentMediaQuality__high">உயர்</string>
   <!-- Setting option that can be selected to default media to be sent as standard quality by default -->
@@ -690,30 +694,46 @@
     <!-- Link after the incognito keyboard disclaimer that opens a support article -->
     <string name="PrivacySettingsScreen__learn_more">மேலும் அறிக</string>
     <!-- Section header in privacy settings above the rows for hidden and blocked contacts -->
-    <string name="PrivacySettingsScreen__hidden_and_blocked">Hidden and blocked</string>
+    <string name="PrivacySettingsScreen__hidden_and_blocked">மறைக்கப்பட்டவை மற்றும் தடுக்கப்பட்டவை</string>
     <!-- Row label in privacy settings shown when the user has no hidden contacts or no blocked contacts -->
-    <string name="PrivacySettingsScreen__none">None</string>
+    <string name="PrivacySettingsScreen__none">எதுவும் இல்லை</string>
     <!-- Row title in privacy settings that opens the list of contacts the user has hidden -->
-    <string name="PrivacySettingsScreen__hidden">Hidden</string>
+    <string name="PrivacySettingsScreen__hidden">மறைக்கப்பட்டவை</string>
     <!-- Row label in privacy settings showing how many contacts the user has hidden. Placeholder is the count. -->
     <plurals name="PrivacySettingsScreen__d_hidden_contacts">
-        <item quantity="one">%1$d contact</item>
-        <item quantity="other">%1$d contacts</item>
+        <item quantity="one">%1$d தொடர்பு</item>
+        <item quantity="other">%1$d தொடர்புகள்</item>
     </plurals>
 
     <!-- HiddenContactsScreen -->
     <!-- Title of the screen listing the contacts the user has hidden -->
-    <string name="HiddenContactsScreen__hidden_contacts">Hidden contacts</string>
+    <string name="HiddenContactsScreen__hidden">மறைக்கப்பட்டவை</string>
     <!-- Explanation at the top of the hidden contacts screen -->
-    <string name="HiddenContactsScreen__hidden_contacts_description">Hidden contacts don\'t show up when searching. You\'ll get a message request if they message you. Tap a contact to unhide them.</string>
-    <!-- Shown on the hidden contacts screen when the user hasn\'t hidden anyone -->
-    <string name="HiddenContactsScreen__no_hidden_contacts">No hidden contacts</string>
+    <string name="HiddenContactsScreen__hidden_contacts_wont_show_up">மறைக்கப்பட்ட தொடர்புகள் உங்கள் தொடர்புப் பட்டியலிலோ தேடலிலோ காட்டப்படாது. மறைக்கப்பட்ட தொடர்புகள் உங்களுக்குச் செய்தி அனுப்பினால், நீங்கள் செய்திக் கோரிக்கையைப் பெறுவீர்கள்.</string>
+    <!-- Row at the top of the hidden contacts list that lets the user pick another contact to hide -->
+    <string name="HiddenContactsScreen__add_a_contact">தொடர்பைச் சேர்</string>
+    <!-- Shown in the middle of the hidden contacts screen when the user hasn\'t hidden anyone -->
+    <string name="HiddenContactsScreen__no_hidden_contacts_title">மறைக்கப்பட்ட தொடர்புகள் எதுவும் இல்லை</string>
+    <!-- Title of the screen where the user picks a contact to hide -->
+    <string name="HiddenContactsScreen__select_contact">தொடர்புகளை தேர்ந்தெடு</string>
+    <!-- Hint in the search field above the list of contacts the user can pick to hide -->
+    <string name="HiddenContactsScreen__search">தேடல்</string>
+    <!-- Dialog title asking whether to hide a contact. Placeholder is the contact\'s name. -->
+    <string name="HiddenContactsScreen__hide_s">%1$sஐ மறைக்கவா?</string>
+    <!-- Dialog body explaining what hiding a contact does -->
+    <string name="HiddenContactsScreen__hide_body">இந்த நபர் உங்கள் தொடர்புப் பட்டியலிலும் தேடலிலும் தோன்றமாட்டார். எதிர்காலத்தில் அவர்கள் உங்களுக்குச் செய்தி அனுப்பினால், உங்களுக்குச் செய்திக்கான கோரிக்கை வரும். நீங்கள் மறைத்து வைத்திருப்பவர்களை அமைப்புகளில் நிர்வகிக்கலாம்.</string>
+    <!-- Dialog button that hides a contact -->
+    <string name="HiddenContactsScreen__hide">மறை</string>
+    <!-- Snackbar shown after hiding a contact. Placeholder is the contact\'s name. -->
+    <string name="HiddenContactsScreen__s_has_been_hidden">%1$s மறைக்கப்பட்டுள்ளார்</string>
     <!-- Dialog title asking whether to unhide a contact. Placeholder is the contact\'s name. -->
-    <string name="HiddenContactsScreen__unhide_s">Unhide %1$s?</string>
+    <string name="HiddenContactsScreen__unhide_s">%1$sஐக் காட்டவா?</string>
     <!-- Dialog body explaining what unhiding a contact does -->
-    <string name="HiddenContactsScreen__unhide_body">This person will show up when searching again, and will be able to see your profile.</string>
+    <string name="HiddenContactsScreen__this_person_will_appear">இந்த நபர் உங்கள் தொடர்புப் பட்டியலிலும் தேடலிலும் தோன்றுவார்.</string>
     <!-- Dialog button that unhides a contact -->
-    <string name="HiddenContactsScreen__unhide">Unhide</string>
+    <string name="HiddenContactsScreen__unhide">காட்டு</string>
+    <!-- Snackbar shown after unhiding a contact. Placeholder is the contact\'s name. -->
+    <string name="HiddenContactsScreen__s_has_been_unhidden">%1$s காட்டப்பட்டுள்ளார்</string>
 
     <!-- AppSettingsScreen -->
     <!-- String alerting user that backup storage limit has been reached -->
@@ -1298,9 +1318,9 @@
     <string name="ApplicationPreferencesActivity_pin_disabled">PIN முடக்கப்பட்டது.</string>
 
     <!-- Title of a dialog asking whether to throw away unsaved edits before leaving the screen they were made on in settings -->
-    <string name="AppSettingsNavigation__discard_changes">Discard changes?</string>
+    <string name="AppSettingsNavigation__discard_changes">மாற்றங்களைக் கைவிடுவதா?</string>
     <!-- Body of a dialog asking whether to throw away unsaved edits before leaving the screen they were made on in settings -->
-    <string name="AppSettingsNavigation__you_will_lose_changes">You\'ll lose the changes you\'ve made.</string>
+    <string name="AppSettingsNavigation__you_will_lose_changes">நீங்கள் செய்த மாற்றங்களை இழக்க நேரிடும்.</string>
     <!-- Button in a dialog that throws away unsaved edits and leaves the screen they were made on in settings -->
-    <string name="AppSettingsNavigation__discard">Discard</string>
+    <string name="AppSettingsNavigation__discard">புறந்தள்ளு</string>
 </resources>

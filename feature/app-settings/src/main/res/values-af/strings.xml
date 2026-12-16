@@ -445,25 +445,25 @@
     <!-- Dialog message body explaining that we have to restart the app in order to apply the user\'s new language setting.  -->
     <string name="preferences_language_change_confirmation_message">Die toepassing sal herlaai word om die nuwe taalinstelling toe te pas.</string>
     <!-- Dialog message body shown when selecting a language that hasn\'t been downloaded yet, notifying the user that a download will happen and then restart. -->
-    <string name="preferences_language_change_download_confirmation_message">Signal will download the language pack and then restart the app to apply the new language setting.</string>
+    <string name="preferences_language_change_download_confirmation_message">Signal sal die taalpakket aflaai en dan die toepassing herlaai om die nuwe taalinstelling toe te pas.</string>
     <!-- Dialog message shown while a language pack is being downloaded after the user picks a language. -->
-    <string name="preferences_language_change_downloading_message">Downloading language pack…</string>
+    <string name="preferences_language_change_downloading_message">Besig om taalpakket af te laai…</string>
     <!-- Dialog message shown when downloading a language pack fails for a reason that trying again may fix. %1$d is Google Play\'s numeric error code, for example -6, shown so the user can report it. -->
-    <string name="preferences_language_change_download_failed_message">Couldn\'t download language pack (error %1$d). Check your connection and try again.</string>
+    <string name="preferences_language_change_download_failed_message">Kon nie taalpakket aflaai nie (fout %1$d). Gaan jou verbinding na en probeer weer.</string>
     <!-- Dialog message shown when downloading a language pack fails because the device is out of storage. -->
-    <string name="preferences_language_change_download_failed_storage_message">Couldn\'t download language pack. Free up space on your device and try again.</string>
+    <string name="preferences_language_change_download_failed_storage_message">Kon nie taalpakket aflaai nie. Maak stoorruimte op jou toestel beskikbaar en probeer weer.</string>
     <!-- Dialog message shown when a language pack can\'t be downloaded because the Google Play Store or Google Play services app is missing, or Google Play didn\'t install this copy of Signal. Directs the user to download a universal build with full language support from signal.org. "Google Play" is a product name and "signal.org" is a web address; do not translate either. -->
-    <string name="preferences_language_change_download_failed_play_unavailable_message">Google Play can\'t download language packs for this copy of Signal. Download an APK from signal.org to use all supported languages.</string>
+    <string name="preferences_language_change_download_failed_play_unavailable_message">Google Play kan nie taalpakkette vir hierdie kopie van Signal aflaai nie. Laai ’n APK-lêer van signal.org af om al die ondersteunde tale te kan gebruik.</string>
     <!-- Dialog message shown when a language pack can\'t be downloaded because the user turned off the Google Play Store app in system settings. "Google Play" is a product name; do not translate it. -->
-    <string name="preferences_language_change_download_failed_play_disabled_message">Language packs are downloaded through Google Play, which is turned off on this device. Enable it in settings to download this language.</string>
+    <string name="preferences_language_change_download_failed_play_disabled_message">Taalpakkette word afgelaai deur Google Play, wat op hierdie toestel afgeskakel is. Aktiveer dit in instellings om hierdie taal af te laai.</string>
     <!-- Dialog message shown when a language pack can\'t be downloaded because the user turned off the Google Play services app in system settings. "Google Play" is a product name; do not translate it. -->
-    <string name="preferences_language_change_download_failed_play_services_disabled_message">Language packs are downloaded through Google Play services, which is turned off on this device. Enable it in settings to download this language.</string>
+    <string name="preferences_language_change_download_failed_play_services_disabled_message">Taalpakkette word afgelaai deur Google Play-dienste, wat op hierdie toestel afgeskakel is. Aktiveer dit in instellings om hierdie taal af te laai.</string>
     <!-- Positive button label on the language pack download failure dialog when the Google Play Store or Google Play services app is turned off. Opens that app\'s page in system settings, where it can be turned on. -->
-    <string name="preferences_language_unavailable_open_settings">Open settings</string>
+    <string name="preferences_language_unavailable_open_settings">Maak instellings oop</string>
     <!-- Positive button label on the language pack download failure dialog. Starts the download again. -->
-    <string name="preferences_language_change_download_retry">Try again</string>
+    <string name="preferences_language_change_download_retry">Probeer weer</string>
     <!-- Positive button label on the language pack download failure dialog when Google Play cannot download the pack. Opens signal.org/android/apk in a browser. -->
-    <string name="preferences_language_unavailable_visit_website">Visit website</string>
+    <string name="preferences_language_unavailable_visit_website">Besoek webwerf</string>
 
     <!-- Phone number heading displayed as a screen title -->
     <string name="preferences_app_protection__phone_number">Telefoonnommer</string>
@@ -494,7 +494,7 @@
     <string name="arrays__images">Beelde</string>
     <string name="arrays__audio">Klank</string>
     <string name="arrays__video">Video</string>
-    <string name="arrays__documents">Dokumente</string>
+    <string name="arrays__files">Lêers</string>
     <string name="preferences__data_and_storage">Data en stoorruimte</string>
     <string name="preferences_chats__when_using_mobile_data">Wanneer mobiele data gebruik word</string>
     <string name="preferences_chats__when_using_wifi">Wanneer Wi-Fi gebruik word</string>
@@ -515,6 +515,10 @@
     <!-- Category title for the quality of the media to be sent -->
     <string name="DataAndStorageSettingsFragment__sent_media_quality">Gestuurde mediakwaliteit</string>
     <string name="DataAndStorageSettingsFragment__sending_high_quality_media_will_use_more_data">Stuur van hoëkwaliteitmedia sal meer data gebruik.</string>
+    <!-- Title of a toggle to autodownload large files -->
+    <string name="DataAndStorageSettingsFragment__autodownload_large_files_title">Outo-aflaai van groot lêers</string>
+    <!-- Body of a toggle to autodownload large files. Placeholder is the file size like "200 MB" -->
+    <string name="DataAndStorageSettingsFragment__autodownload_large_files_body">Laat outo-aflaai toe van lêers groter as %1$s</string>
     <!-- Disclaimer shown under the media auto-download settings. Placeholder is a formatted size like "100 KB". -->
     <string name="DataAndStorageSettingsFragment__voice_messages_and_stickers_under_size_are_always_auto_downloaded">Stemboodskappe en plakkers (onder %1$s) word altyd outomaties afgelaai.</string>
     <string name="DataAndStorageSettingsFragment__calls">Oproepe</string>
@@ -525,9 +529,9 @@
     <!-- Button label that enables the "Stay connected in background" setting from a confirmation dialog -->
     <string name="DataAndStorageSettingsFragment__enable">Aktiveer</string>
     <!-- Body of a confirmation dialog shown when a user without Google Play Services tries to disable the "Stay connected in background" setting -->
-    <string name="DataAndStorageSettingsFragment__play_services_are_not_available_on_this_device">Play Services are not available on this device. If this setting is disabled, you will no longer be able to receive messages while the app is in the background.</string>
+    <string name="DataAndStorageSettingsFragment__play_services_are_not_available_on_this_device">Play-dienste is nie op hierdie toestel beskikbaar nie. Indien hierdie instelling gedeaktiveer is, sal jy nie meer boodskappe kan ontvang terwyl die toepassing in die agtergrond loop nie.</string>
     <!-- Button label that disables the "Stay connected in background" setting from a confirmation dialog -->
-    <string name="DataAndStorageSettingsFragment__continue">Continue</string>
+    <string name="DataAndStorageSettingsFragment__continue">Gaan voort</string>
   <!-- Setting option that can be selected to default media to be sent as high quality by default -->
   <string name="SentMediaQuality__high">Hoog</string>
   <!-- Setting option that can be selected to default media to be sent as standard quality by default -->
@@ -690,30 +694,46 @@
     <!-- Link after the incognito keyboard disclaimer that opens a support article -->
     <string name="PrivacySettingsScreen__learn_more">Vind meer uit</string>
     <!-- Section header in privacy settings above the rows for hidden and blocked contacts -->
-    <string name="PrivacySettingsScreen__hidden_and_blocked">Hidden and blocked</string>
+    <string name="PrivacySettingsScreen__hidden_and_blocked">Versteek en versper</string>
     <!-- Row label in privacy settings shown when the user has no hidden contacts or no blocked contacts -->
-    <string name="PrivacySettingsScreen__none">None</string>
+    <string name="PrivacySettingsScreen__none">Geen</string>
     <!-- Row title in privacy settings that opens the list of contacts the user has hidden -->
-    <string name="PrivacySettingsScreen__hidden">Hidden</string>
+    <string name="PrivacySettingsScreen__hidden">Versteek</string>
     <!-- Row label in privacy settings showing how many contacts the user has hidden. Placeholder is the count. -->
     <plurals name="PrivacySettingsScreen__d_hidden_contacts">
-        <item quantity="one">%1$d contact</item>
-        <item quantity="other">%1$d contacts</item>
+        <item quantity="one">%1$d kontak</item>
+        <item quantity="other">%1$d kontakte</item>
     </plurals>
 
     <!-- HiddenContactsScreen -->
     <!-- Title of the screen listing the contacts the user has hidden -->
-    <string name="HiddenContactsScreen__hidden_contacts">Hidden contacts</string>
+    <string name="HiddenContactsScreen__hidden">Versteek</string>
     <!-- Explanation at the top of the hidden contacts screen -->
-    <string name="HiddenContactsScreen__hidden_contacts_description">Hidden contacts don\'t show up when searching. You\'ll get a message request if they message you. Tap a contact to unhide them.</string>
-    <!-- Shown on the hidden contacts screen when the user hasn\'t hidden anyone -->
-    <string name="HiddenContactsScreen__no_hidden_contacts">No hidden contacts</string>
+    <string name="HiddenContactsScreen__hidden_contacts_wont_show_up">Versteekte kontakte sal nie in jou kontaklys of soekfunksie verskyn nie. Jy sal \'n boodskapversoek van versteekte kontakte ontvang as hulle vir jou \'n boodskap stuur.</string>
+    <!-- Row at the top of the hidden contacts list that lets the user pick another contact to hide -->
+    <string name="HiddenContactsScreen__add_a_contact">Voeg \'n kontak by</string>
+    <!-- Shown in the middle of the hidden contacts screen when the user hasn\'t hidden anyone -->
+    <string name="HiddenContactsScreen__no_hidden_contacts_title">Geen versteekte kontakte nie</string>
+    <!-- Title of the screen where the user picks a contact to hide -->
+    <string name="HiddenContactsScreen__select_contact">Kies kontak</string>
+    <!-- Hint in the search field above the list of contacts the user can pick to hide -->
+    <string name="HiddenContactsScreen__search">Soek</string>
+    <!-- Dialog title asking whether to hide a contact. Placeholder is the contact\'s name. -->
+    <string name="HiddenContactsScreen__hide_s">Versteek %1$s?</string>
+    <!-- Dialog body explaining what hiding a contact does -->
+    <string name="HiddenContactsScreen__hide_body">Hierdie persoon sal nie in jou kontaklys en soekfunksie verskyn nie.. Indien hulle in die toekoms aan jou \'n boodskap stuur, sal jy \'n boodskapversoek ontvang. Jy kan mense wat jy versteek het in instellings bestuur.</string>
+    <!-- Dialog button that hides a contact -->
+    <string name="HiddenContactsScreen__hide">Versteek</string>
+    <!-- Snackbar shown after hiding a contact. Placeholder is the contact\'s name. -->
+    <string name="HiddenContactsScreen__s_has_been_hidden">%1$s is versteek</string>
     <!-- Dialog title asking whether to unhide a contact. Placeholder is the contact\'s name. -->
-    <string name="HiddenContactsScreen__unhide_s">Unhide %1$s?</string>
+    <string name="HiddenContactsScreen__unhide_s">Maak %1$ssigbaar?</string>
     <!-- Dialog body explaining what unhiding a contact does -->
-    <string name="HiddenContactsScreen__unhide_body">This person will show up when searching again, and will be able to see your profile.</string>
+    <string name="HiddenContactsScreen__this_person_will_appear">Hierdie persoon sal in jou kontaklys en soekfunksie verskyn.</string>
     <!-- Dialog button that unhides a contact -->
-    <string name="HiddenContactsScreen__unhide">Unhide</string>
+    <string name="HiddenContactsScreen__unhide">Maak sigbaar</string>
+    <!-- Snackbar shown after unhiding a contact. Placeholder is the contact\'s name. -->
+    <string name="HiddenContactsScreen__s_has_been_unhidden">%1$s is sigbaar gemaak</string>
 
     <!-- AppSettingsScreen -->
     <!-- String alerting user that backup storage limit has been reached -->
@@ -1298,9 +1318,9 @@
     <string name="ApplicationPreferencesActivity_pin_disabled">PIN gedeaktiveer</string>
 
     <!-- Title of a dialog asking whether to throw away unsaved edits before leaving the screen they were made on in settings -->
-    <string name="AppSettingsNavigation__discard_changes">Discard changes?</string>
+    <string name="AppSettingsNavigation__discard_changes">Wys veranderinge af?</string>
     <!-- Body of a dialog asking whether to throw away unsaved edits before leaving the screen they were made on in settings -->
-    <string name="AppSettingsNavigation__you_will_lose_changes">You\'ll lose the changes you\'ve made.</string>
+    <string name="AppSettingsNavigation__you_will_lose_changes">Jy sal die veranderinge verloor wat jy gemaak het.</string>
     <!-- Button in a dialog that throws away unsaved edits and leaves the screen they were made on in settings -->
-    <string name="AppSettingsNavigation__discard">Discard</string>
+    <string name="AppSettingsNavigation__discard">Wys af</string>
 </resources>

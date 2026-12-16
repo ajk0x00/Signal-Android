@@ -1,57 +1,37 @@
-# Upstream sync — 2026-11-19
+# Upstream sync — 2026-12-15
 
-Branch: `sync/upstream-2026-11-19` (based on `main` + one merge commit of `signalapp/Signal-Android`).
+Branch: `sync/upstream-2026-12-15` (based on `main` + one merge commit of `signalapp/Signal-Android`).
 
 | | Before | After |
 |---|---|---|
-| Upstream base | 8.31.1 (`92f5ccd3`) | 8.37.1 (`aa38b25d`) |
-| Upstream commits brought in | — | 516 |
-| Fork-only commits | 99 | 99 (all preserved) |
+| Upstream base | 8.37.1 (`aa38b25d`) | 8.39.4 (`5242e9cd`) |
+| Upstream commits brought in | — | 172 |
+| Fork-only commits | 75 (non-merge) | preserved |
 
-## Fork features verified present after the merge
-
-- **Groq AI** — `GroqApiClient`, `AskGroqJob`, the modular slash commands (`/ask`, `/topic`, `/judge`, `/rapabout`), model picker in Chats settings (`selectedAiModel`, `availableAiModels`).
-- **Cloud storage save** — `CloudStorageValues`, `CloudStorageServiceHelper`, `SaveStoryToCloudJob`, saved-stories DB/UI, GCS/Drive picker, ProGuard keep rules.
-- **Attachment upload fixes** — retry-loop / media-queue deadlock fix in `AttachmentUploadJob`.
-- **Voice-recording typing indicator** — `stopVoiceRecordingTypingIndicator()` in `ConversationFragment`.
-- **Labs row** visible without the internal-preferences gate (`showLabsPreferences`).
-
-## Conflict resolutions (15 files)
+## Conflict resolutions (7 files)
 
 | File | Resolution |
 |---|---|
-| `strings.xml` (app, feature/app-settings), `verification-metadata.xml` | 3-way union — both sides' additions kept |
-| `SignalStore.kt` | upstream's `LabsValues(store) { RemoteConfig.internalUser }` + `init` block, fork's `cloudStorageValues` kept |
-| `JobManagerFactories.java` | union: fork's `SaveStoryToDriveJob`/`DriveSyncJob` + upstream's `PaymentNotificationSendJob` |
-| `lib/storage/.../LabsValues.kt` | took upstream (file moved out of `app`; fork had no unique change) |
-| `AppSettingsFragment.kt` | took upstream (now a 62-line nav host) |
-| `AppSettingsState.kt` | removed (moved to `feature/app-settings/home/`); `showLabsPreferences` added there |
-| `feature/.../AppSettingsScreen.kt` | Labs row now ungated (fork behaviour), internal row still gated |
-| `ChatsSettingsViewModel.kt` | upstream's `NavigateBackClicked`/`ChatFoldersClicked` handlers; fork's AI-model code kept |
-| `ChatsSettingsScreen.kt` | import union; fork's AI-model row + dialog kept |
-| `ConversationFragment.kt` | both imports kept; dropped upstream's removed `EventBus` unregister, kept fork's voice-typing stop |
-| `StoryViewerPageFragment.kt` | import union (`Toast` + `DrawableRes`) |
-| `.github/workflows/android.yml` | kept deleted (upstream's private CI) |
+| `stories/landing/StoriesLandingFragment.kt`, `StoriesLandingItem.kt` | upstream deleted them (Compose landing); fork's changes ported below |
+| `stories/landing/StoriesLandingState.kt` | upstream fields + fork's `savedStoryCount`; upstream's removal of `loadingState` taken as-is |
+| `stories/landing/StoriesLandingViewModel.kt` | took upstream's rewrite; re-added the saved-story count refresh (on `ScreenResumed`, off the event loop, errors logged) and the two new events |
+| `stories/dialogs/StoryContextMenu.kt` | upstream's signature + fork's `onSaveToCloud` / `onSaveAllToCloud` callbacks, `canSaveAll` and cloud menu items |
+| `feature/app-settings/.../AppSettingsState.kt` | union: fork's `showLabsPreferences` + upstream's `onDeviceBackupsEnabled` — then removed `showLabsPreferences` (dead always-true flag; the Labs row renders unconditionally, same behaviour) |
+| `gradle/verification-metadata.xml` | upstream base + the 111 fork-only components inserted in sorted order (the fork file had been reformatted wholesale by a different serializer) |
 
-## Deliberately ported, not preserved verbatim
+## Ported to the Compose stories landing (upstream `10a28b69`)
 
-`MediaPreviewFragment` + `R.menu.media_preview` were **deleted upstream** — chat media now opens in the Compose
-`feature/media-viewer`. The fork's "Save to Cloud" action was re-implemented there:
+Upstream converted the stories list to Compose. The fork's saved-stories affordances were re-implemented there:
 
-- `MediaViewerEvent.SaveToCloudClicked`, `MediaViewerAction.SaveToCloud(messageId, attachmentId)`
-- overflow-menu item (non-draft only) → `SaveStoryToCloudJob.enqueue(...)` + "Saving to cloud…" toast
-- `symbol_cloud_24` added to the feature module's drawables
+- `StoriesLandingState.savedStoryCount`, counted in the ViewModel via `SavedStoriesRepository`
+- `StoriesLandingEvent.SavedStoriesClicked` / `SaveStoryToCloudClicked`; matching `StoriesLandingAction.OpenSavedStories` / `SaveStoryToCloud(messageId)`
+- `SavedStoriesRow` composable + `SAVED_STORIES_ROW` test tag (shown when count > 0, after the story rows)
+- "Save to cloud" item in the Compose row context menu (`MENU_SAVE_TO_CLOUD`)
+- `StoriesLandingEntry` handles both actions (`SavedStoriesActivity.intent(...)`, `SaveStoryToCloudJob.enqueue(...)`)
 
-## CI
-
-- **`build-debug-apk.yml`** (new) — builds `assembleWebsiteProdDebug` on `sync/**`, `feat/**`, `fix/**`, `feature/**`
-  pushes and PRs to `main`; uploads the APK as an artifact. No signing secrets required.
-- Existing fork workflows kept: `release-apk.yml` (signed release on `main`/release), `verify-compile.yml`
-  (`sync/**`, PRs), `retarget-main-prs.yml`, `update-screenshots.yml`.
-- Upstream's `build-artifacts.yml` is dispatch-only and harmless; `android.yml`, `diffuse.yml`, `docker.yml`,
-  `stale.yml` stay deleted.
+Removed as dead after the port: `stories/saved/SavedStoriesItem.kt`, `res/layout/stories_landing_item_saved_stories.xml` (their strings/plurals stay — the Compose row uses them).
 
 ## Still unverified
 
-The merge has **not been compiled** — this host has no Android SDK. `build-debug-apk.yml` is the verification
-step: push the branch and watch the run.
+- **Not compiled.** This host has no Android SDK. Verification is CI: `verify-compile.yml` and `build-debug-apk.yml` run on the PR.
+- `gradle/verification-metadata.xml` is a union, not regenerated: it may contain stale entries (older versions of artifacts upstream bumped). Run `./gradlew updateVerificationMetadata` after the first successful build to prune it.

@@ -6,6 +6,7 @@ import android.provider.Settings
 import androidx.annotation.ArrayRes
 import androidx.core.app.NotificationCompat
 import androidx.lifecycle.LiveData
+import kotlinx.coroutines.flow.Flow
 import org.signal.core.models.calls.CallDataMode
 import org.signal.core.models.media.SentMediaQuality
 import org.signal.core.models.storage.KeepMessagesDuration
@@ -111,6 +112,7 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
     const val SHOW_UNIDENTIFIED_DELIVERY_INDICATORS = "settings.show.unidentified.delivery.indicators"
     const val UNIVERSAL_UNIDENTIFIED_ACCESS = "settings.universal.unidentified.access"
     const val ALWAYS_RELAY_CALLS = "settings.always.relay.calls"
+    const val AUTODOWNLOAD_LARGE_FILES = "settings.autodownload.large.files"
 
     const val BACKUP_DEFAULT_HOUR = 2
     const val BACKUP_DEFAULT_MINUTE = 0
@@ -438,7 +440,9 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
 
   var screenLockTimeout: Long by longValue(SCREEN_LOCK_TIMEOUT, 0)
 
-  var isScreenSecurityEnabled: Boolean by booleanValue(SCREEN_SECURITY_ENABLED, false)
+  private val isScreenSecurityEnabledValue = booleanValue(SCREEN_SECURITY_ENABLED, false)
+  var isScreenSecurityEnabled: Boolean by isScreenSecurityEnabledValue
+  val isScreenSecurityEnabledFlow: Flow<Boolean> by lazy { isScreenSecurityEnabledValue.toFlow() }
 
   /** When the user last turned screen security back off after it was automatically enabled due to an assistant app, or 0 if never. */
   var assistantScreenSecurityDeclinedAt: Long by longValue(ASSISTANT_SCREEN_SECURITY_DECLINED_AT, 0)
@@ -454,6 +458,8 @@ class SettingsValues internal constructor(store: KeyValueStore, private val cont
   var isUniversalUnidentifiedAccess: Boolean by booleanValue(UNIVERSAL_UNIDENTIFIED_ACCESS, false)
 
   var isTurnOnly: Boolean by booleanValue(ALWAYS_RELAY_CALLS, false)
+
+  var autoDownloadLargeFiles: Boolean by booleanValue(AUTODOWNLOAD_LARGE_FILES, false)
 
   var automaticVerificationEnabled: Boolean
     get() = getBoolean(AUTOMATIC_VERIFICATION_ENABLED, true)
